@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NomadNivaas - Explore India</title>
+  <!-- Leaflet.js for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="preloader">
+    <div class="spinner"></div>
+  </div>
+
+  <header id="main-header">
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#hero" data-i18n-key="nav.home">Home</a></li>
+        <li><a href="#destinations" data-i18n-key="nav.destinations">Destinations</a></li>
+        <li><a href="#gallery" data-i18n-key="nav.gallery">Gallery</a></li>
+        <li><a href="#about" data-i18n-key="nav.about">About Us</a></li>
+        <li><a href="#contact" data-i18n-key="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-controls">
+      <div class="language-selector-wrapper">
+        <select id="language-switcher" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <section id="hero" class="hero" tabindex="-1">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="images/background video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <h1 data-i18n-key="hero.title">Discover the Soul of India</h1>
+      <p data-i18n-key="hero.subtitle">Unforgettable journeys, authentic experiences.</p>
+      <a href="#destinations" class="cta-button" data-i18n-key="hero.button">Explore Now</a>
+      <div class="hero-quick-links">
+        <span data-i18n-key="hero.popular_searches">Popular:</span>
+        <a href="#destinations" data-i18n-key="hero.links.adventure">Adventure</a>
+        <a href="#destinations" data-i18n-key="hero.links.culture">Culture</a>
+        <a href="#destinations" data-i18n-key="hero.links.nature">Nature</a>
+        <a href="#destinations" data-i18n-key="hero.links.spiritual">Spiritual</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz-section" class="section-padding alt-bg">
+    <h2 data-i18n-key="quiz.title">Find Your Perfect Destination</h2>
+    <div id="travel-quiz">
+      <div id="quiz-questions">
+        <div class="quiz-question active" data-question="1">
+          <h3 data-i18n-key="quiz.q1.title">What's your ideal vacation pace?</h3>
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="adventure" data-i18n-key="quiz.q1.opt1">Fast-paced & Exciting</button>
+            <button class="quiz-option" data-answer="relax" data-i18n-key="quiz.q1.opt2">Slow & Relaxing</button>
+          </div>
+        </div>
+        <div class="quiz-question" data-question="2">
+          <h3 data-i18n-key="quiz.q2.title">What are you seeking most?</h3>
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="adventure" data-i18n-key="quiz.q2.opt1">Thrills & Adventure</button>
+            <button class="quiz-option" data-answer="culture" data-i18n-key="quiz.q2.opt2">Culture & History</button>
+            <button class="quiz-option" data-answer="nature" data-i18n-key="quiz.q2.opt3">Nature & Tranquility</button>
+          </div>
+        </div>
+        <div class="quiz-question" data-question="3">
+          <h3 data-i18n-key="quiz.q3.title">Which landscape calls to you?</h3>
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="mountains" data-i18n-key="quiz.q3.opt1">Majestic Mountains</button>
+            <button class="quiz-option" data-answer="beaches" data-i18n-key="quiz.q3.opt2">Sunny Beaches</button>
+            <button class="quiz-option" data-answer="spiritual" data-i18n-key="quiz.q3.opt3">Spiritual Sanctuaries</button>
+          </div>
+        </div>
+      </div>
+      <div id="quiz-result" class="hidden"></div>
+    </div>
+  </section>
+
+  <section id="destinations" class="section-padding" tabindex="-1">
+    <h2 data-i18n-key="destinations.title">Incredible Destinations</h2>
+    <div class="search-container">
+      <input type="text" id="search-input" placeholder="Search destinations..." data-i18n-key="destinations.search_placeholder" aria-label="Search destinations">
+      <button id="search-button" aria-label="Search">🔍</button>
+    </div>
+    <div id="destination-filters" class="destination-filters">
+      <button class="filter-btn active" data-filter="all" data-i18n-key="filters.all">All</button>
+      <button class="filter-btn" data-filter="adventure" data-i18n-key="filters.adventure">Adventure</button>
+      <button class="filter-btn" data-filter="culture" data-i18n-key="filters.culture">Culture</button>
+      <button class="filter-btn" data-filter="nature" data-i18n-key="filters.nature">Nature</button>
+      <button class="filter-btn" data-filter="spiritual" data-i18n-key="filters.spiritual">Spiritual</button>
+    </div>
+    <div class="scroller-wrapper">
+      <button class="scroll-button scroll-left" aria-label="Scroll destinations left">◄</button>
+      <div class="destination-grid" id="destination-grid">
+        <article class="destination-card" data-tags="culture spiritual" aria-label="Taj Mahal destination">
+          <div class="card-image-container">
+            <img src="images/taj mahal.jpg" alt="Iconic Taj Mahal at sunrise" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.taj.title">Taj Mahal, Agra</h3>
+            <p data-i18n-key="cards.taj.desc">A testament to love, this ivory-white marble mausoleum is a UNESCO World Heritage site and one of the New Seven Wonders of the World.</p>
+            <button class="details-button" data-target="#taj-mahal-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="taj-mahal-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.taj.details">Experience the grandeur of the Taj Mahal. Explore its intricate architecture, historical significance, and the poignant story behind its creation.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.taj.location_desc">Agra, Uttar Pradesh, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.taj.time_desc">October to March (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.taj.fee_desc">₹50 for Indians, ₹1100 for foreigners</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="culture" aria-label="Jaipur Pink City destination">
+          <div class="card-image-container">
+            <img src="images/raj.jpeg" alt="Vibrant Hawa Mahal in Jaipur" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.jaipur.title">Jaipur, Rajasthan</h3>
+            <p data-i18n-key="cards.jaipur.desc">The Pink City, renowned for its majestic forts, opulent palaces, and vibrant bazaars offering a glimpse into India's royal past.</p>
+            <button class="details-button" data-target="#jaipur-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="jaipur-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.jaipur.details">Wander through the historic Amber Fort, marvel at the Hawa Mahal, and immerse yourself in the bustling energy of Jaipur's markets.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.jaipur.location_desc">Jaipur, Rajasthan, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.taj.time_desc">October to March (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.jaipur.fee_desc">₹50-200 for various attractions</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="nature relax" aria-label="Kerala Backwaters destination">
+          <div class="card-image-container">
+            <img src="https://www.skepcoliving.com/wp-content/uploads/2023/09/Kerala-Backwaters-jpg.webp" alt="Serene houseboat on Kerala backwaters" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.kerala.title">Kerala Backwaters</h3>
+            <p data-i18n-key="cards.kerala.desc">Drift through tranquil canals on a traditional houseboat, surrounded by lush greenery and the serene beauty of South India.</p>
+            <button class="details-button" data-target="#kerala-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="kerala-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.kerala.details">Experience the unique culture and natural splendor of Kerala. Enjoy fresh local cuisine and witness the peaceful pace of life.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.kerala.location_desc">Alleppey, Kerala, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.kerala.time_desc">October to March (post-monsoon)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.kerala.fee_desc">₹500-2000 for houseboat rides</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="spiritual culture" aria-label="Varanasi Ghats destination">
+          <div class="card-image-container">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/manikarnika-ghat-city-hero?qlt=82&ts=1727959374496" alt="Sacred ghats of Varanasi at dusk" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.varanasi.title">Varanasi, Uttar Pradesh</h3>
+            <p data-i18n-key="cards.varanasi.desc">One of the oldest living cities, Varanasi is a spiritual hub with sacred ghats along the Ganges River, vibrant rituals, and ancient temples.</p>
+            <button class="details-button" data-target="#varanasi-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="varanasi-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.varanasi.details">Immerse yourself in the spiritual heart of India. Witness the Ganga Aarti, explore ancient temples, and experience the city's timeless energy.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.varanasi.location_desc">Varanasi, Uttar Pradesh, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.taj.time_desc">October to March (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.varanasi.fee_desc">Free for ghats; temple fees vary</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="nature relax" aria-label="Goa Beaches destination">
+          <div class="card-image-container">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/vagator-beach-goa-city-1-hero?qlt=82&ts=1742158909874" alt="Golden sands of a Goa beach" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.goa.title">Goa Beaches</h3>
+            <p data-i18n-key="cards.goa.desc">Relax on pristine beaches, enjoy vibrant nightlife, and explore Portuguese-influenced architecture in India's coastal paradise.</p>
+            <button class="details-button" data-target="#goa-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="goa-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.goa.details">From serene beaches to lively shacks, Goa offers a perfect blend of relaxation and adventure. Explore historic churches and local markets.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.goa.location_desc">Goa, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.goa.time_desc">November to March (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.goa.fee_desc">Free for beaches; activities vary</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="adventure nature" aria-label="Ladakh Himalayas destination">
+          <div class="card-image-container">
+            <img src="https://www.worldatlas.com/r/w768/upload/05/5f/90/shutterstock-1543454909.jpg" alt="Snow-capped Himalayas in Ladakh" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.ladakh.title">Ladakh, Himalayas</h3>
+            <p data-i18n-key="cards.ladakh.desc">Discover rugged landscapes, ancient monasteries, and serene lakes in the high-altitude desert of Ladakh, a haven for adventure seekers.</p>
+            <button class="details-button" data-target="#ladakh-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="ladakh-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.ladakh.details">Experience the raw beauty of Ladakh. Trek through dramatic mountains, visit ancient monasteries, and enjoy the tranquility of Pangong Lake.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.ladakh.location_desc">Ladakh, Jammu & Kashmir, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.ladakh.time_desc">May to September (summer months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.ladakh.fee_desc">₹300-500 for permits; attractions vary</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="culture" aria-label="Hyderabad destination">
+          <div class="card-image-container">
+            <img src="https://i.pinimg.com/736x/c9/9a/d4/c99ad4132bbcc7728950773cfac57b85.jpg" alt="Majestic Charminar in Hyderabad" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.hyderabad.title">Hyderabad, Telangana</h3>
+            <p data-i18n-key="cards.hyderabad.desc">A vibrant blend of history and modernity, Hyderabad is known for its iconic Charminar, historic forts, and delectable biryani.</p>
+            <button class="details-button" data-target="#hyderabad-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="hyderabad-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.hyderabad.details">Explore the grandeur of Golconda Fort, stroll around Hussain Sagar Lake, and savor the culinary delights of Hyderabad's rich cuisine.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.hyderabad.location_desc">Hyderabad, Telangana, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.taj.time_desc">October to February (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.hyderabad.fee_desc">₹25-200 for various attractions</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="nature culture" aria-label="Jharkhand Tribal Culture destination">
+          <div class="card-image-container">
+            <img src="https://www.godigit.com/content/dam/godigit/directportal/en/contenthm/waterfalls-in-jharkhand.jpg" alt="Lush waterfalls in Jharkhand" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.jharkhand.title">Jharkhand Waterfalls</h3>
+            <p data-i18n-key="cards.jharkhand.desc">Discover Jharkhand's lush forests, cascading waterfalls, and vibrant tribal culture, offering a unique blend of nature and heritage.</p>
+            <button class="details-button" data-target="#jharkhand-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="jharkhand-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.jharkhand.details">Visit stunning waterfalls like Dassam and Hundru, explore tribal villages, and experience the serene beauty of Jharkhand's landscapes.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.jharkhand.location_desc">Ranchi, Jharkhand, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.taj.time_desc">October to March (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.jharkhand.fee_desc">Free for most natural sites; some attractions may vary</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="culture" aria-label="Mumbai destination">
+          <div class="card-image-container">
+            <img src="https://images.unsplash.com/photo-1562979314-194268b188f3?q=80&w=1974&auto=format&fit=crop" alt="Gateway of India in Mumbai" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.mumbai.title">Mumbai, Maharashtra</h3>
+            <p data-i18n-key="cards.mumbai.desc">The bustling metropolis, home to Bollywood, iconic landmarks like the Gateway of India, and a vibrant street food scene.</p>
+            <button class="details-button" data-target="#mumbai-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="mumbai-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.mumbai.details">Experience the energy of India's financial capital. Visit the Gateway of India, explore Marine Drive, and dive into the city's dynamic culture.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.mumbai.location_desc">Mumbai, Maharashtra, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.mumbai.time_desc">October to February (winter months)</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.mumbai.fee_desc">Free for most public sites; attractions vary</p>
+            </div>
+          </div>
+        </article>
+        <article class="destination-card" data-tags="adventure spiritual" aria-label="Rishikesh destination">
+          <div class="card-image-container">
+            <img src="https://images.unsplash.com/photo-1588614959068-de0120223313?q=80&w=1974&auto=format&fit=crop" alt="Laxman Jhula bridge in Rishikesh" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 data-i18n-key="cards.rishikesh.title">Rishikesh, Uttarakhand</h3>
+            <p data-i18n-key="cards.rishikesh.desc">The 'Yoga Capital of the World', nestled in the Himalayas, offering spiritual retreats, thrilling river rafting, and iconic suspension bridges.</p>
+            <button class="details-button" data-target="#rishikesh-details" data-i18n-key="destinations.learn_more">Learn More</button>
+          </div>
+          <div id="rishikesh-details" class="destination-details" aria-hidden="true">
+            <p data-i18n-key="cards.rishikesh.details">Find your zen in Rishikesh. Practice yoga by the Ganges, experience thrilling white-water rafting, and walk across the famous Laxman Jhula.</p>
+            <div class="destination-info">
+              <h4 data-i18n-key="cards.taj.location_title">📍 Location</h4>
+              <p data-i18n-key="cards.rishikesh.location_desc">Rishikesh, Uttarakhand, India</p>
+              <h4 data-i18n-key="cards.taj.time_title">🕒 Best Time to Visit</h4>
+              <p data-i18n-key="cards.rishikesh.time_desc">September to June</p>
+              <h4 data-i18n-key="cards.taj.fee_title">🎫 Entry Fee</h4>
+              <p data-i18n-key="cards.rishikesh.fee_desc">Free for public areas; activities vary</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <button class="scroll-button scroll-right" aria-label="Scroll destinations right">►</button>
+    </div>
+  </section>
+
+  <section id="map-section" class="section-padding">
+    <h2>Explore on Map</h2>
+    <div id="interactive-map"></div>
+  </section>
+
+  <section id="gallery" class="section-padding alt-bg" tabindex="-1">
+    <h2 data-i18n-key="gallery.title">Travel Gallery</h2>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <img src="images/taj mahal.jpg" alt="Taj Mahal at sunset" loading="lazy" />
+        <figcaption>Taj Mahal</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="https://media.istockphoto.com/id/481658071/photo/hawa-mahal-jaipur-india.jpg?s=612x612&w=0&k=20&c=Vzux4HM51dmApeYtsEXkh3p3mthMY41oRPlFCFEGW3s=" alt="Hawa Mahal in Jaipur" loading="lazy" />
+        <figcaption>Hawa Mahal</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwbe64lvrU0yqbrV4dxntN1uqNGhfK3R2fRA&s" alt="Traditional Kathakali dancer" loading="lazy" />
+        <figcaption>Kathakali Dance</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="https://s7ap1.scene7.com/is/image/incredibleindia/manikarnika-ghat-city-hero?qlt=82&ts=1727959374496" alt="Ghats of Varanasi at dusk" loading="lazy" />
+        <figcaption>Varanasi Ghats</figcaption>
+      </figure>
+      <figure class="gallery-item hidden-gallery-item">
+        <img src="https://www.worldatlas.com/r/w768/upload/05/5f/90/shutterstock-1543454909.jpg" alt="Snow-capped Himalayas" loading="lazy" />
+        <figcaption>Himalayas</figcaption>
+      </figure>
+      <figure class="gallery-item hidden-gallery-item">
+        <img src="https://s7ap1.scene7.com/is/image/incredibleindia/vagator-beach-goa-city-1-hero?qlt=82&ts=1742158909874" alt="Golden sands of a Goa beach" loading="lazy" />
+        <figcaption>Goa Beach</figcaption>
+      </figure>
+      <figure class="gallery-item hidden-gallery-item">
+        <img src="https://images.unsplash.com/photo-1562979314-194268b188f3?q=80&w=1974&auto=format&fit=crop" alt="Gateway of India in Mumbai" loading="lazy" />
+        <figcaption>Gateway of India</figcaption>
+      </figure>
+      <figure class="gallery-item hidden-gallery-item">
+        <img src="https://images.unsplash.com/photo-1588614959068-de0120223313?q=80&w=1974&auto=format&fit=crop" alt="Laxman Jhula bridge in Rishikesh" loading="lazy" />
+        <figcaption>Laxman Jhula</figcaption>
+      </figure>
+    </div>
+    <div class="gallery-controls">
+      <button id="load-more-gallery" class="cta-button">Load More</button>
+    </div>
+  </section>
+
+  <section id="about" class="section-padding" tabindex="-1">
+    <h2 data-i18n-key="about.title">About NomadNivaas</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p data-i18n-key="about.p1">NomadNivaas was born from a passion for exploring the incredible diversity and rich cultural tapestry of India. We believe that travel is more than just visiting places; it's about forging connections, understanding traditions, and creating memories that last a lifetime.</p>
+        <p data-i18n-key="about.p2">Our mission is to craft authentic and personalized travel experiences that go beyond the ordinary. Whether you seek adventure in the Himalayas, serenity in the backwaters, or the historical grandeur of ancient cities, we are dedicated to helping you discover the true essence of India.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <h3 class="stat-number" data-target="5000">0</h3>
+            <p data-i18n-key="about.stats.travelers">Happy Travelers</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number" data-target="100">0</h3>
+            <p data-i18n-key="about.stats.destinations">Destinations Covered</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="https://storage.googleapis.com/stateless-www-live-traveldailymedia/2024/10/57c10807-shutterstock_2482703605.jpg" alt="Happy travelers enjoying an Indian festival" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" class="section-padding">
+    <h2 data-i18n-key="blog.title">Travel Stories & Insights</h2>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=1974&auto=format&fit=crop" alt="Trekking in the Himalayas" loading="lazy" />
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-category" data-i18n-key="blog.post1.category">Adventure</span>
+          <h3 data-i18n-key="blog.post1.title">Trekking the Himalayas: A Beginner's Guide</h3>
+          <p data-i18n-key="blog.post1.excerpt">Discover the essentials for your first Himalayan trek, from choosing the right trail to packing the perfect gear...</p>
+          <a href="blog-post-1.html" class="blog-read-more" data-i18n-key="blog.read_more">Read More</a>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1599654462279-7684d532693e?q=80&w=1964&auto=format&fit=crop" alt="Street food in Delhi" loading="lazy" />
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-category" data-i18n-key="blog.post2.category">Food & Culture</span>
+          <h3 data-i18n-key="blog.post2.title">A Culinary Journey Through Delhi's Street Food</h3>
+          <p data-i18n-key="blog.post2.excerpt">From spicy chaat to sweet jalebis, explore the vibrant and delicious world of street food in India's capital...</p>
+          <a href="#" class="blog-read-more" data-i18n-key="blog.read_more">Read More</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="booking" class="section-padding alt-bg">
+    <h2 data-i18n-key="booking.title">Start Your Adventure</h2>
+    <div class="booking-container">
+      <p data-i18n-key="booking.description">Ready to plan your perfect trip? Book a one-on-one consultation with our travel experts. We'll help you craft an unforgettable itinerary.</p>
+      <form id="booking-form">
+        <div class="booking-form-grid">
+          <div class="form-group">
+            <label for="booking-name" data-i18n-key="booking.form.name_label">Full Name</label>
+            <input type="text" id="booking-name" data-i18n-key="booking.form.name_placeholder" placeholder="Your Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="booking-email" data-i18n-key="booking.form.email_label">Email Address</label>
+            <input type="email" id="booking-email" data-i18n-key="booking.form.email_placeholder" placeholder="your.email@example.com" required>
+          </div>
+        </div>
+        <div class="booking-price">
+          <span data-i18n-key="booking.price_label">Consultation Fee:</span>
+          <strong>₹499</strong>
+        </div>
+        <button type="submit" id="book-consultation-btn" class="cta-button" data-i18n-key="booking.button">Book Now</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="reviews" class="section-padding alt-bg" tabindex="-1">
+    <h2 data-i18n-key="reviews.title">What Our Travelers Say</h2>
+    <form id="review-form" aria-label="Submit your travel review">
+      <div class="form-group">
+        <label for="name" data-i18n-key="reviews.form.name_label">Your Name</label>
+        <input type="text" id="name" placeholder="e.g., Jane Doe" data-i18n-key="reviews.form.name_placeholder" required aria-required="true" />
+      </div>
+      <fieldset class="rating-container form-group">
+        <legend data-i18n-key="reviews.form.rating_legend">Rate your experience:</legend>
+        <div class="star-rating" id="star-rating" role="radiogroup">
+          <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" class="star" data-rating="5" aria-label="5 stars: Excellent">★</label>
+          <input type="radio" id="star4" name="rating" value="4" /><label for="star4" class="star" data-rating="4" aria-label="4 stars: Very Good">★</label>
+          <input type="radio" id="star3" name="rating" value="3" /><label for="star3" class="star" data-rating="3" aria-label="3 stars: Good">★</label>
+          <input type="radio" id="star2" name="rating" value="2" /><label for="star2" class="star" data-rating="2" aria-label="2 stars: Fair">★</label>
+          <input type="radio" id="star1" name="rating" value="1" /><label for="star1" class="star" data-rating="1" aria-label="1 star: Poor">★</label>
+        </div>
+        <span class="rating-text" id="rating-text" aria-live="polite">Select a rating</span>
+      </fieldset>
+      <div class="form-group">
+        <label for="comment" data-i18n-key="reviews.form.comment_label">Share your travel experience</label>
+        <textarea id="comment" placeholder="What did you love about your trip?" data-i18n-key="reviews.form.comment_placeholder" required aria-required="true" rows="5"></textarea>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="submit-review-button" data-i18n-key="reviews.form.submit_button">Share Your Experience</button>
+      </div>
+    </form>
+    <div id="reviews-list" aria-live="polite" aria-relevant="additions"></div>
+  </section>
+
+  <footer id="contact" class="section-padding" tabindex="-1">
+    <h2 data-i18n-key="contact.title">Get In Touch</h2>
+    <p data-i18n-key="contact.subtitle">Have questions or want to plan your dream trip? We'd love to hear from you!</p>
+    <ul class="footer-emails">
+      <li><a href="mailto:cs.ishan78@gmail.com">cs.ishan78@gmail.com</a></li>
+      <li><a href="mailto:asim.syed1967@gmail.com">asim.syed1967@gmail.com</a></li>
+      <li><a href="mailto:nazeeruddinnawaz75@gmail.com">nazeeruddinnawaz75@gmail.com</a></li>
+      <li><a href="mailto:mustafahashmi.zain@gmail.com">mustafahashmi.zain@gmail.com</a></li>
+      <li><a href="mailto:nabeehafatima023@gmail.com">nabeehafatima023@gmail.com</a></li>
+      <li><a href="mailto:z49922057@gmail.com">z49922057@gmail.com</a></li>
+    </ul>
+    <div class="newsletter-signup">
+      <h3 data-i18n-key="newsletter.title">Subscribe to Our Newsletter</h3>
+      <p data-i18n-key="newsletter.subtitle">Get the latest travel tips and deals straight to your inbox.</p>
+      <form id="newsletter-form" aria-label="Newsletter signup form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email" data-i18n-key="newsletter.placeholder" required aria-required="true" aria-label="Email for newsletter">
+        <button type="submit" data-i18n-key="newsletter.button">Subscribe</button>
+      </form>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p data-i18n-key="contact.copyright">&copy; 2025 NomadNivaas. All rights reserved.</p>
+  </footer>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-img-title" tabindex="-1">
+    <div class="modal-content-container">
+      <div class="modal-image-section">
+        <img class="modal-content" id="modal-img" alt="Expanded image" />
+      </div>
+      <div class="modal-info-section">
+        <h3 id="modal-img-title" class="modal-title"></h3>
+        <p id="modal-description" class="modal-description" aria-live="polite"></p>
+      </div>
+    </div>
+    <button id="modal-close" aria-label="Close image modal">&times;</button>
+  </div>
+
+  <div id="chatbot" aria-label="FAQ Travel Bot" role="complementary">
+    <button id="chatbot-toggle" aria-expanded="false" aria-controls="chat-window" aria-label="Open FAQ bot window">💬</button>
+    <section id="chat-window" class="hidden" aria-hidden="true" role="region" aria-live="polite">
+      <header id="chat-header">
+        <h3>FAQ Travel Bot</h3>
+        <button id="chat-close" aria-label="Close FAQ bot window">✖</button>
+      </header>
+      <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="quick-actions" id="faq-buttons"></div>
+      </div>
+      <input type="text" id="chat-input" placeholder="Ask about India travel..." aria-label="FAQ bot input" autocomplete="off" />
+    </section>
+  </div>
+
+  <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Leaflet.js Script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/script.js"></script>
+  <!-- Replace with your actual Font Awesome Kit ID -->
+  <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous" async defer></script>
+
+  <button id="scroll-to-top" title="Go to top">↑</button>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div id="notification-modal" class="notification-modal" role="alertdialog" aria-modal="true" aria-labelledby="notification-title" aria-describedby="notification-message">
+    <div class="notification-modal-content">
+      <div id="notification-icon"></div>
+      <h4 id="notification-title"></h4>
+      <p id="notification-message"></p>
+      <button id="notification-close-btn">Close</button>
+    </div>
+  </div>
+
+</body>
+</html>
