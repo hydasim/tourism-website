@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trekking the Himalayas: A Beginner's Guide - NomadNivaas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="preloader">
+    <div class="spinner"></div>
+  </div>
+
+  <header id="main-header">
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html#hero" data-i18n-key="nav.home">Home</a></li>
+        <li><a href="index.html#destinations" data-i18n-key="nav.destinations">Destinations</a></li>
+        <li><a href="index.html#gallery" data-i18n-key="nav.gallery">Gallery</a></li>
+        <li><a href="index.html#about" data-i18n-key="nav.about">About Us</a></li>
+        <li><a href="index.html#contact" data-i18n-key="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-controls">
+      <div class="language-selector-wrapper">
+        <select id="language-switcher" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="article-page section-padding">
+    <article class="article-content">
+      <header class="article-header">
+        <span class="blog-card-category" data-i18n-key="blog.post1.category">Adventure</span>
+        <h1 data-i18n-key="blog.post1.title">Trekking the Himalayas: A Beginner's Guide</h1>
+        <p class="article-meta">Posted on <time datetime="2025-05-20">May 20, 2025</time></p>
+      </header>
+      <img class="article-hero-image" src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=1974&auto=format&fit=crop" alt="Trekking in the Himalayas" />
+      <div class="article-body">
+        <p data-i18n-key="blog.post1.p1">The Himalayas are not just mountains; they are an experience, a journey of self-discovery. For a beginner, the thought of trekking this majestic range can be both exhilarating and daunting. This guide will walk you through the essentials to ensure your first Himalayan adventure is safe, memorable, and absolutely breathtaking.</p>
+        <h2 data-i18n-key="blog.post1.subtitle1">Choosing Your First Trek</h2>
+        <p data-i18n-key="blog.post1.p2">Start with a trek that is rated easy to moderate. Popular beginner treks in India include the Triund Trek in Himachal Pradesh, the Valley of Flowers in Uttarakhand, and the Sandakphu Trek in West Bengal. These trails offer stunning views without requiring technical climbing skills or extreme acclimatization.</p>
+        <h2 data-i18n-key="blog.post1.subtitle2">Packing the Essentials</h2>
+        <p data-i18n-key="blog.post1.p3">Packing light yet smart is key. Your essentials should include sturdy trekking shoes with good grip, layered clothing (thermals, fleece, and a waterproof jacket), a comfortable backpack (40-50 liters), a reusable water bottle, a first-aid kit, sunscreen, and a high-energy snack supply. Don't forget your camera to capture the stunning landscapes!</p>
+        <div class="article-share">
+          <h3 data-i18n-key="blog.share_article">Share this article</h3>
+          <div class="share-buttons">
+            <a href="#" class="share-btn twitter" aria-label="Share on Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="share-btn facebook" aria-label="Share on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="share-btn linkedin" aria-label="Share on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+            <button class="share-btn copy-link" aria-label="Copy link"><i class="fas fa-link"></i></button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <section class="related-articles section-padding">
+    <h2 data-i18n-key="blog.related_articles_title">Related Articles</h2>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1599654462279-7684d532693e?q=80&w=1964&auto=format&fit=crop" alt="Street food in Delhi" loading="lazy" />
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-category" data-i18n-key="blog.post2.category">Food & Culture</span>
+          <h3><a href="#" data-i18n-key="blog.post2.title">A Culinary Journey Through Delhi's Street Food</a></h3>
+          <p data-i18n-key="blog.post2.excerpt">From spicy chaat to sweet jalebis, explore the vibrant and delicious world of street food in India's capital...</p>
+          <a href="#" class="blog-read-more" data-i18n-key="blog.read_more">Read More</a>
+        </div>
+      </article>
+      <!-- Add more related articles here as you create them -->
+    </div>
+  </section>
+
+  <footer id="contact" class="section-padding" tabindex="-1">
+    <h2 data-i18n-key="contact.title">Get In Touch</h2>
+    <div class="newsletter-signup">
+      <h3 data-i18n-key="newsletter.title">Subscribe to Our Newsletter</h3>
+      <p data-i18n-key="newsletter.subtitle">Get the latest travel tips and deals straight to your inbox.</p>
+      <form id="newsletter-form" aria-label="Newsletter signup form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email" data-i18n-key="newsletter.placeholder" required aria-required="true" aria-label="Email for newsletter">
+        <button type="submit" data-i18n-key="newsletter.button">Subscribe</button>
+      </form>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p data-i18n-key="contact.copyright">&copy; 2025 NomadNivaas. All rights reserved.</p>
+  </footer>
+
+  <!-- We can reuse the main script, but it needs to be loaded on the new page -->
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/modal.js"></script>
+  
+  <!-- Font Awesome for social icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+</body>
+</html>
