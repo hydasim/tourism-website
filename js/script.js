@@ -1,18 +1,44 @@
 document.addEventListener('DOMContentLoaded', function() {
   // --- Preloader ---
-  const preloader = document.getElementById('preloader');
-  // The 'load' event waits for all assets like images to be fully loaded.
-  window.addEventListener('load', () => {
-    if (preloader) {
-      preloader.classList.add('loaded');
 
-      // Fade in hero video after preloader is gone
-      const heroVideo = document.querySelector('.hero-video');
-      if (heroVideo) {
-        setTimeout(() => { heroVideo.style.opacity = '1'; }, 200); // Short delay for smoother effect
-      }
-    }
-  });
+// --- Preloader ---
+const preloader = document.getElementById('preloader');
+const heroVideo = document.querySelector('.hero-video');
+
+if (heroVideo) {
+  heroVideo.style.opacity = '1';
+
+  heroVideo.muted = true;
+  heroVideo.autoplay = true;
+  heroVideo.loop = true;
+  heroVideo.playsInline = true;
+
+  const playVideo = () => {
+    heroVideo.play().catch(error => {
+      console.warn('Background video playback failed:', error);
+    });
+  };
+
+  if (heroVideo.readyState >= 2) {
+    playVideo();
+  } else {
+    heroVideo.addEventListener('canplay', playVideo, { once: true });
+    heroVideo.load();
+  }
+}
+
+function hidePreloader() {
+  if (preloader) {
+    preloader.classList.add('loaded');
+  }
+}
+
+if (document.readyState === 'complete') {
+  hidePreloader();
+} else {
+  window.addEventListener('load', hidePreloader, { once: true });
+}
+
 
     // --- Constants ---
   const SCROLL_AMOUNT = 330; // Corresponds to the width of a destination card
