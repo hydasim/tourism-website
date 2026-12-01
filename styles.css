@@ -361,6 +361,7 @@ nav ul li a.active::before {
 }
 
 /* Hero Section */
+/* Hero Section */
 .hero {
   position: relative;
   color: #fff;
@@ -372,37 +373,37 @@ nav ul li a.active::before {
   padding: 20px;
   overflow: hidden;
   margin-top: -80px;
+  isolation: isolate;
 }
 
 .hero-video {
-  position: fixed;
-  top: 0;
-  left: 0;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
-  opacity: 0; /* Initially hidden */
-  transition: opacity 1.5s ease; /* Fade-in transition */
+  z-index: 0;
+  opacity: 1;
+  display: block;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4));
-  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0.6),
+    rgba(0,0,0,0.4)
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  animation: fadeInUp 1.2s ease forwards;
-  animation-delay: 0.5s;
-  animation: float 4s ease-in-out infinite, fadeInUp 1.2s ease forwards;
+  z-index: 2;
+  animation: float 4s ease-in-out infinite,
+             fadeInUp 1.2s ease forwards;
   text-shadow: 0 3px 10px rgba(0,0,0,0.7);
 }
 
@@ -416,56 +417,6 @@ nav ul li a.active::before {
   font-size: 1.6rem;
   font-weight: 300;
   margin-bottom: 2rem;
-}
-
-.cta-button {
-  display: inline-block;
-  background-color: var(--primary-color);
-  color: white;
-  padding: 15px 35px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.2rem;
-  transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-  border: 2px solid var(--primary-color);
-}
-
-.cta-button:hover,
-.cta-button:focus {
-  background-color: #e68a00;
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
-  outline: none;
-}
-
-.hero-quick-links {
-  margin-top: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.hero-quick-links span {
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-
-.hero-quick-links a {
-  color: #fff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 8px 18px;
-  border-radius: 20px;
-  transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
-}
-
-.hero-quick-links a:hover,
-.hero-quick-links a:focus {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: #fff;
 }
 
 /* Travel Quiz Section */
